@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ShikSheek Carousel</title>
+<style>
+@font-face { font-family: Prompt; src: url(assets/fonts/Prompt-Regular.ttf); font-weight: 400; }
+@font-face { font-family: Prompt; src: url(assets/fonts/Prompt-Medium.ttf); font-weight: 500; }
+@font-face { font-family: Prompt; src: url(assets/fonts/Prompt-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: Prompt; src: url(assets/fonts/Prompt-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Prompt; src: url(assets/fonts/Prompt-ExtraBold.ttf); font-weight: 800; }
+/* ShikSheek brand tokens (web/app/globals.css) */
+:root {
+  --red: #E93636; --deep-red: #B9232B; --yellow: #FFD447; --cream: #FFF8E9; --cream-2: #FDF1DB;
+  --brown: #392B27; --brown-2: #75645D; --brown-3: #A8968E; --line: #F1E6D4; --green: #2E9E6A;
+  --tint-red: #FDEBE9; --tint-yellow: #FFF4CC; --tint-green: #E3F4EA; --tint-blue: #E6F0FB; --tint-violet: #F0EAFB;
+  --ol: 5px solid var(--brown);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #555; font-family: Prompt, sans-serif; color: var(--brown); padding: 40px; display: flex; flex-wrap: wrap; gap: 40px; }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--cream); flex: none; }
+.slide::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(233,54,54,.09) 5px, transparent 6px); background-size: 72px 72px; }
+.slide > * { position: relative; }
+.red { background: var(--red); }
+.red::before { background-image: radial-gradient(circle, rgba(255,255,255,.12) 5px, transparent 6px); }
+.abs { position: absolute; }
+svg { display: block; }
+img.m { position: absolute; object-fit: contain; }
+
+/* chrome */
+.logo { position: absolute; left: 64px; top: 52px; height: 92px; }
+.pg { position: absolute; right: 64px; top: 66px; font-size: 30px; font-weight: 700; padding: 6px 24px; border-radius: 30px; background: #fff; border: 4px solid var(--brown); }
+.foot { position: absolute; left: 64px; right: 64px; bottom: 36px; display: flex; align-items: center; font-size: 30px; font-weight: 500; color: var(--brown-2); }
+.foot b { color: var(--red); font-weight: 700; }
+.foot .sw { margin-left: auto; display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--brown); }
+.foot .sw i { width: 64px; height: 44px; border-radius: 22px; background: var(--yellow); border: 4px solid var(--brown); display: flex; align-items: center; justify-content: center; }
+.red .foot, .red .foot .sw { color: #fff; }
+.red .foot b { color: var(--yellow); }
+
+/* type */
+.kick { display: inline-block; font-size: 34px; font-weight: 700; color: #fff; background: var(--red); padding: 6px 28px; border-radius: 30px; border: 4px solid var(--brown); }
+.h { font-size: 92px; font-weight: 800; line-height: 1.18; letter-spacing: -1px; }
+.h2 { font-size: 76px; font-weight: 800; line-height: 1.2; }
+.mk { background: linear-gradient(transparent 60%, var(--yellow) 60%, var(--yellow) 94%, transparent 94%); padding: 0 8px; }
+.rd { color: var(--red); }
+.p { font-size: 38px; line-height: 1.5; color: var(--brown-2); }
+.p b { color: var(--brown); }
+
+/* sticker card */
+.card { background: #fff; border: var(--ol); border-radius: 44px; box-shadow: 0 12px 0 var(--brown); }
+.ic { width: 112px; height: 112px; border-radius: 34px; border: 4px solid var(--brown); display: flex; align-items: center; justify-content: center; flex: none; }
+.ic svg { width: 78px; height: 78px; }
+.chip { display: inline-block; font-size: 30px; font-weight: 500; padding: 6px 22px; border-radius: 26px; background: var(--cream-2); border: 3px solid var(--brown); margin: 6px 6px 0 0; }
+.num { width: 96px; height: 96px; border-radius: 50%; background: var(--yellow); border: var(--ol); display: flex; align-items: center; justify-content: center; font-size: 52px; font-weight: 800; flex: none; box-shadow: 0 6px 0 var(--brown); }
+</style>
+</head>
+<body>
+
+<!-- 1 HOOK -->
+<section class="slide red" id="s1">
+  <img class="logo" src="assets/logo.png" alt="">
+  <div class="pg">1/10</div>
+  <div class="abs" style="left:64px;top:210px;width:952px">
+    <div class="h" style="font-size:132px;color:#fff;line-height:1.12;text-shadow:0 8px 0 var(--deep-red)">อย่าใช้<br>เงินเดือน</div>
+    <div style="display:inline-block;margin-top:18px;font-size:150px;font-weight:800;line-height:1.15;background:var(--yellow);border:6px solid var(--brown);border-radius:44px;padding:0 40px 10px;box-shadow:0 14px 0 var(--brown);transform:rotate(-3deg)">ชนเดือน!</div>
+  </div>
+  <div class="card abs" style="left:64px;top:860px;width:640px;padding:40px 44px">
+    <div style="font-size:42px;line-height:1.45;font-weight:500">เพราะถ้าวันนึง<b class="rd">คุณตกงาน</b><br>คุณจะรู้ว่าคำว่า <span class="mk" style="font-weight:800">“เงินสำรอง”</span><br>มันสำคัญแค่ไหน</div>
+  </div>
+  <img class="m" src="assets/mascot/shocked.png" style="left:640px;top:720px;width:470px;height:470px" alt="">
+  <div class="foot"><span>ShikSheek <b>ชิกชิก</b></span><span class="sw">ปัดดูวิธีรับมือ <i data-ic="arrow"></i></span></div>
+</section>
+
+<!-- 2 SCENARIO -->
+<section class="slide" id="s2">
+  <img class="logo" src="assets/logo.png" alt="">
+  <div class="pg">2/10</div>
+  <div class="abs" style="left:64px;top:200px;width:952px">
+    <span class="kick">ลองนึกภาพดู</span>
+    <div class="h2" style="margin-top:22px">ถ้าเดือนหน้า<br><span class="rd">เงินเดือนไม่เข้า...</span></div>
+    <div class="p" style="margin-top:10px">แต่บิลพวกนี้ยัง<b>มาตามนัด</b>ทุกเดือน</div>
+  </div>
+  <div class="abs" style="left:64px;top:580px;width:952px;display:grid;grid-template-columns:1fr 1fr;gap:24px 28px" id="bills"></div>
+  <div class="card abs" style="left:64px;top:1080px;width:952px;padding:12px 40px;background:var(--brown);color:#fff;display:flex;align-items:center;gap:20px;box-shadow:0 12px 0 var(--red)">
+    <div style="font-size:38px;font-weight:500">รวมต้องจ่าย</div>
+    <div style="font-size:64px;font-weight:800;color:var(--yellow)">≈ 20,000</div>
+    <div style="font-size:38px">บาท / เดือน</div>
+  </div>
+  <img class="m" src="assets/mascot/worried.png" style="left:810px;top:180px;width:250px;height:250px" alt="">
+  <div class="foot"><span>บิลไม่เคยรอให้คุณหางานใหม่ได้</span><span class="sw">ปัด <i data-ic="arrow"></i></span></div>
+</section>
+
+<!-- 3 TWO LEVELS -->
+<section class="slide" id="s3">
+  <img class="logo" src="assets/logo.png" alt="">
+  <div class="pg">3/10</div>
+  <div class="abs" style="left:64px;top:200px;width:952px">
+    <span class="kick">รู้จักก่อน</span>
+    <div class="h2" style="margin-top:22px">เงินสำรองมี <span class="mk">2 ระดับ</span></div>
+  </div>
+  <div class="card abs" style="left:64px;top:450px;width:952px;padding:40px;display:flex;gap:34px">
+    <div class="ic" style="background:var(--tint-yellow)" data-ic="jar"></div>
+    <div style="flex:1">
+      <div style="font-size:30px;font-weight:700;color:var(--brown-3)">ระดับ 1</div>
+      <div style="font-size:54px;font-weight:800;line-height:1.2">เงินสำรองทั่วไป</div>
+      <div class="p" style="font-size:34px;margin:6px 0 8px">กันชนเรื่องเล็กที่ไม่ได้วางแผนไว้</div>
+      <span class="chip">มือถือพัง</span><span class="chip">รถเสีย</span><span class="chip">ซองงานแต่ง</span><span class="chip">ไปหาหมอ</span>
+    </div>
+  </div>
+  <div class="card abs" style="left:64px;top:830px;width:952px;padding:40px;display:flex;gap:34px;background:var(--tint-red)">
+    <div class="ic" style="background:#fff" data-ic="umbrella"></div>
+    <div style="flex:1">
+      <div style="font-size:30px;font-weight:700;color:var(--red)">ระดับ 2</div>
+      <div style="font-size:54px;font-weight:800;line-height:1.2">เงินสำรองฉุกเฉิน</div>
+      <div class="p" style="font-size:34px;margin:6px 0 8px">ทางรอดตอนเรื่องใหญ่ที่รายได้หยุด</div>
+      <span class="chip" style="background:#fff">ตกงาน</span><span class="chip" style="background:#fff">ป่วยหนัก</span><span class="chip" style="background:#fff">ธุรกิจสะดุด</span><span class="chip" style="background:#fff">รายได้หาย</span>
+    </div>
+  </div>
+  <img class="m" src="assets/mascot/thinking.png" style="left:820px;top:160px;width:240px;height:240px" alt="">
+  <div class="foot"><span>ต้องมีเท่าไหร่? ไปดูกัน</span><span class="sw">ปัด <i data-ic="arrow"></i></span></div>
+</section>
+
+<!-- 4 LEVEL 1 -->
+<section class="slide" id="s4">
+  <img class="logo" src="assets/logo.png" alt="">
+  <div class="pg">4/10</div>
+  <div class="abs" style="left:64px;top:200px;width:952px">
+    <span class="kick" style="background:var(--yellow);color:var(--brown)">ระดับ 1 · เงินสำรองทั่วไป</span>
+    <div class="h2" style="margin-top:22px">ควรมีประมาณ</div>
+  </div>
+  <div class="card abs" style="left:64px;top:410px;width:952px;padding:24px 48px 30px;background:var(--yellow);text-align:center">
+    <div style="font-size:116px;font-weight:800;line-height:1.1">0.5–1 <span style="font-size:80px">เดือน</span></div>
+    <div style="font-size:44px;font-weight:600">ของรายจ่ายต่อเดือน</div>
+    <div style="margin-top:20px;display:inline-block;background:#fff;border:4px solid var(--brown);border-radius:30px;padding:8px 30px;font-size:34px">ใช้เดือนละ 20,000 → เก็บ <b>10,000–20,000 บาท</b></div>
+  </div>
+  <div class="abs" style="left:64px;top:785px;width:952px" id="l1pts"></div>
+  <div class="foot"><span>ShikSheek <b>ชิกชิก</b></span><span class="sw">ปัด <i data-ic="arrow"></i></span></div>
+</section>
+
+<!-- 5 LEVEL 2 -->
+<section class="slide" id="s5">
+  <img class="logo" src="assets/logo.png" alt="">
+  <div class="pg">5/10</div>
+  <div class="abs" style="left:64px;top:200px;width:952px">
+    <span class="kick">ระดับ 2 · เงินสำรองฉุกเฉิน</span>
+    <div class="h2" style="margin-top:22px">ควรมี <span class="rd">3–6 เท่า</span><br>ของรายจ่ายต่อเดือน</div>
+  </div>
+  <div class="card abs" style="left:64px;top:560px;width:952px;padding:40px 44px" id="bars"></div>
+  <div class="card abs" style="left:64px;top:1010px;width:952px;padding:30px 44px;background:var(--brown);color:#fff;box-shadow:0 12px 0 var(--red)">
+    <div style="font-size:34px;opacity:.85">ใช้เดือนละ 20,000 × 6 เดือน</div>
+    <div style="font-size:60px;font-weight:800;line-height:1.25">= <span style="color:var(--yellow)">120,000 บาท</span></div>
+    <div style="font-size:34px">ซื้อเวลาหางานใหม่ได้ <b style="color:var(--yellow)">6 เดือน</b> แบบไม่ต้องกู้ใคร</div>
+  </div>
+  <img class="m" src="assets/mascot/discipline.png" style="left:810px;top:170px;width:250px;height:250px" alt="">
+  <div class="foot"><span>ShikSheek <b>ชิกชิก</b></span><span class="sw">ปัด <i data-ic="arrow"></i></span></div>
+</section>
+
+<!-- 6 WHY -->
+<section class="slide" id="s6">
+  <img class="logo" src="assets/logo.png" alt="">
+  <div class="pg">6/10</div>
+  <div class="abs" style="left:64px;top:200px;width:952px">
+    <span class="kick">ทำไมต้องมี</span>
+    <div class="h2" style="margin-top:22px">มีเงินสำรองแล้ว<br><span class="mk">ชีวิตเปลี่ยนยังไง</span></div>
+  </div>
+  <div class="abs" style="left:64px;top:560px;width:952px" id="why"></div>
+  <img class="m" src="assets/mascot/proud.png" style="left:800px;top:190px;width:260px;height:260px" alt="">
+  <div class="foot"><span>แล้วเริ่มเก็บยังไงดี?</span><span class="sw">ปัด <i data-ic="arrow"></i></span></div>
+</section>
+
+<!-- 7 HOW TO 1 -->
+<section class="slide" id="s7">
+  <img class="logo" src="assets/logo.png" alt="">
+  <div class="pg">7/10</div>
+  <div class="abs" style="left:64px;top:200px;width:952px">
+    <span class="kick">HOW TO · 1/2</span>
+    <div class="h2" style="margin-top:22px">เก็บเงินสำรอง<br><span class="rd">เริ่มง่ายๆ แบบนี้</span></div>
+  </div>
+  <div class="abs" style="left:64px;top:560px;width:952px" id="how1"></div>
+  <img class="m" src="assets/mascot/planning.png" style="left:790px;top:180px;width:270px;height:270px" alt="">
+  <div class="foot"><span>ShikSheek <b>ชิกชิก</b></span><span class="sw">ปัด <i data-ic="arrow"></i></span></div>
+</section>
+
+<!-- 8 HOW TO 2 -->
+<section class="slide" id="s8">
+  <img class="logo" src="assets/logo.png" alt="">
+  <div class="pg">8/10</div>
+  <div class="abs" style="left:64px;top:200px;width:952px">
+    <span class="kick">HOW TO · 2/2</span>
+    <div class="h2" style="margin-top:22px">เก็บให้อยู่<br><span class="rd">ใช้ให้ถูกที่</span></div>
+  </div>
+  <div class="abs" style="left:64px;top:560px;width:952px" id="how2"></div>
+  <img class="m" src="assets/mascot/smart.png" style="left:790px;top:170px;width:280px;height:280px" alt="">
+  <div class="foot"><span>ShikSheek <b>ชิกชิก</b></span><span class="sw">ปัด <i data-ic="arrow"></i></span></div>
+</section>
+
+<!-- 9 SHIKSHEEK HELPS -->
+<section class="slide" id="s9">
+  <img class="logo" src="assets/logo.png" alt="">
+  <div class="pg">9/10</div>
+  <div class="abs" style="left:64px;top:200px;width:952px">
+    <span class="kick">ตัวช่วย</span>
+    <div class="h2" style="margin-top:22px">ให้<span class="rd">ชิกชิก</span>ช่วย<br>เก็บเงินสำรองใน LINE</div>
+  </div>
+  <div class="card abs" style="left:64px;top:500px;width:952px;padding:22px 40px">
+    <div style="display:flex;align-items:center;gap:20px">
+      <div class="ic" style="width:88px;height:88px;border-radius:26px;background:var(--tint-red)" data-ic="target"></div>
+      <div style="flex:1"><div style="font-size:30px;color:var(--brown-2)">เป้าออม · เงินสำรองฉุกเฉิน</div><div style="font-size:44px;font-weight:800">72,000 <span style="font-size:30px;font-weight:500;color:var(--brown-2)">/ 120,000 บาท</span></div></div>
+      <div style="font-size:56px;font-weight:800;color:var(--red)">60%</div>
+    </div>
+    <div style="height:40px;border-radius:20px;background:var(--cream-2);border:4px solid var(--brown);margin-top:20px;overflow:hidden"><div style="width:60%;height:100%;background:repeating-linear-gradient(-45deg,var(--red) 0 22px,#F25555 22px 44px)"></div></div>
+  </div>
+  <div class="abs" style="left:64px;top:750px;width:952px" id="feat"></div>
+  <img class="m" src="assets/mascot/happy.png" style="left:810px;top:180px;width:250px;height:250px" alt="">
+  <div class="foot"><span>ShikSheek <b>ชิกชิก</b></span><span class="sw">ปัด <i data-ic="arrow"></i></span></div>
+</section>
+
+<!-- 10 CTA -->
+<section class="slide red" id="s10">
+  <img class="logo" src="assets/logo.png" alt="">
+  <div class="pg">10/10</div>
+  <div class="abs" style="left:64px;top:190px;width:952px">
+    <div style="font-size:52px;font-weight:600;color:#fff">เริ่มเก็บเงินสำรองตั้งแต่วันนี้</div>
+    <div class="h" style="font-size:118px;color:#fff;text-shadow:0 8px 0 var(--deep-red);margin-top:4px">แอดไลน์</div>
+    <div style="display:inline-block;font-size:130px;font-weight:800;line-height:1.15;background:var(--yellow);border:6px solid var(--brown);border-radius:44px;padding:0 40px 10px;box-shadow:0 14px 0 var(--brown);transform:rotate(-3deg)">ชิกชิก</div>
+  </div>
+  <div class="card abs" style="left:64px;top:690px;width:470px;padding:30px;text-align:center">
+    <img src="assets/line-qr.png" style="width:400px;height:400px;display:block" alt="">
+    <div style="font-size:34px;font-weight:700;margin-top:6px">สแกนเพื่อเพิ่มเพื่อน</div>
+  </div>
+  <div class="abs" style="left:574px;top:700px;width:450px">
+    <div style="font-size:34px;color:#fff;opacity:.9">หรือค้นหาไอดีไลน์</div>
+    <div style="display:inline-block;font-size:56px;font-weight:800;color:var(--brown);background:#fff;border:5px solid var(--brown);border-radius:28px;padding:2px 26px;margin-top:6px;box-shadow:0 8px 0 var(--brown)">@541ywsff</div>
+  </div>
+  <img class="m" src="assets/mascot/encouraging.png" style="left:600px;top:850px;width:440px;height:440px" alt="">
+  <div class="foot"><span>เซฟโพสต์นี้ไว้ แล้วแชร์ให้เพื่อนที่ใช้เงินเดือนชนเดือน</span></div>
+</section>
+
+<script>
+const B = '#392B27';
+const st = `stroke="${B}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+// sticker-style icon set: thick brown outline, brand fills
+const IC = {
+  arrow: `<svg viewBox="0 0 64 40" style="width:40px;height:26px"><path d="M8 20 h44 M38 6 l14 14 l-14 14" fill="none" stroke="${B}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  house: `<svg viewBox="0 0 64 64"><path d="M8 30 L32 9 L56 30" fill="none" ${st} stroke-width="5"/><path d="M14 27 v28 h36 v-28" fill="#FFF8E9" ${st}/><rect x="26" y="38" width="12" height="17" rx="3" fill="#E93636" ${st}/><rect x="40" y="13" width="7" height="12" fill="#E93636" ${st}/></svg>`,
+  moto: `<svg viewBox="0 0 64 64"><circle cx="15" cy="44" r="9" fill="#fff" ${st}/><circle cx="49" cy="44" r="9" fill="#fff" ${st}/><path d="M15 44 L26 30 h14 l9 14" fill="none" ${st}/><path d="M22 30 q8 -10 22 -4 l-2 6 h-18z" fill="#E93636" ${st}/><path d="M42 20 h8 l4 6" fill="none" ${st}/><circle cx="15" cy="44" r="2.5" fill="${B}"/><circle cx="49" cy="44" r="2.5" fill="${B}"/></svg>`,
+  bowl: `<svg viewBox="0 0 64 64"><path d="M42 6 L30 26 M52 9 L36 27" ${st} stroke-width="4"/><path d="M8 30 h48 q0 24 -24 24 q-24 0 -24 -24z" fill="#FFD447" ${st}/><path d="M12 30 q4 -10 20 -10 q16 0 20 10" fill="#fff" ${st}/><path d="M20 40 h24" ${st} stroke="#E93636"/></svg>`,
+  bus: `<svg viewBox="0 0 64 64"><rect x="10" y="8" width="44" height="42" rx="10" fill="#E93636" ${st}/><rect x="16" y="15" width="32" height="16" rx="4" fill="#E6F0FB" ${st}/><circle cx="20" cy="40" r="3.5" fill="#FFD447" ${st} stroke-width="3"/><circle cx="44" cy="40" r="3.5" fill="#FFD447" ${st} stroke-width="3"/><path d="M18 50 v6 M46 50 v6" ${st} stroke-width="5"/></svg>`,
+  phone: `<svg viewBox="0 0 64 64"><rect x="17" y="5" width="30" height="54" rx="8" fill="#fff" ${st}/><rect x="22" y="12" width="20" height="32" rx="3" fill="#FFF4CC" ${st} stroke-width="3"/><circle cx="32" cy="51" r="3" fill="${B}"/><path d="M27 22 q5 -5 10 0 M29.5 27 q2.5 -2.5 5 0" fill="none" ${st} stroke-width="3" stroke="#E93636"/></svg>`,
+  bolt: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#FFF4CC" ${st}/><path d="M35 10 L20 36 h12 l-4 18 l16 -26 h-12z" fill="#FFD447" ${st}/></svg>`,
+  jar: `<svg viewBox="0 0 64 64"><rect x="18" y="5" width="28" height="9" rx="4" fill="#E93636" ${st}/><path d="M20 14 q-8 6 -8 18 v18 q0 9 9 9 h22 q9 0 9 -9 v-18 q0 -12 -8 -18z" fill="#fff" ${st}/><circle cx="26" cy="46" r="7" fill="#FFD447" ${st} stroke-width="3"/><circle cx="39" cy="40" r="7" fill="#FFD447" ${st} stroke-width="3"/><circle cx="33" cy="29" r="6" fill="#FFD447" ${st} stroke-width="3"/></svg>`,
+  umbrella: `<svg viewBox="0 0 64 64"><path d="M6 32 q2 -24 26 -24 q24 0 26 24 q-4 -4 -9 0 q-4 -4 -8 0 q-5 -4 -9 0 q-4 -4 -9 0 q-4 -4 -8 0 q-5 -4 -9 0z" fill="#E93636" ${st}/><path d="M32 8 q-9 10 -9 24 M32 8 q9 10 9 24" fill="none" ${st} stroke-width="3"/><path d="M32 32 v18 q0 7 -6 7 q-5 0 -5 -5" fill="none" ${st} stroke-width="4.5"/><path d="M14 54 l4 -6 M48 56 l3 -6 M56 44 l3 -5" ${st} stroke="#6FB6F2" stroke-width="4"/></svg>`,
+  wallet: `<svg viewBox="0 0 64 64"><rect x="8" y="18" width="48" height="36" rx="9" fill="#E93636" ${st}/><path d="M14 18 l26 -10 l6 10" fill="#FFD447" ${st}/><rect x="38" y="30" width="18" height="12" rx="5" fill="#fff" ${st}/><circle cx="45" cy="36" r="2.5" fill="${B}"/></svg>`,
+  bolt2: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#E3F4EA" ${st}/><path d="M20 33 l8 8 l16 -18" fill="none" ${st} stroke="#2E9E6A" stroke-width="6"/></svg>`,
+  return: `<svg viewBox="0 0 64 64"><path d="M14 30 a18 18 0 1 1 6 16" fill="none" ${st} stroke-width="5"/><path d="M6 26 l8 6 l7 -8" fill="none" ${st} stroke-width="5"/><circle cx="34" cy="30" r="9" fill="#FFD447" ${st} stroke-width="3"/></svg>`,
+  card: `<svg viewBox="0 0 64 64"><rect x="6" y="14" width="46" height="32" rx="7" fill="#E6F0FB" ${st}/><path d="M6 24 h46" ${st} stroke-width="6"/><circle cx="48" cy="44" r="13" fill="#E93636" ${st}/><path d="M43 39 l10 10 M53 39 l-10 10" ${st} stroke="#fff" stroke-width="4.5"/></svg>`,
+  clock: `<svg viewBox="0 0 64 64"><path d="M18 6 h28 M18 58 h28" ${st} stroke-width="5"/><path d="M21 6 q0 16 11 26 q-11 10 -11 26 M43 6 q0 16 -11 26 q11 10 11 26" fill="#fff" ${st}/><path d="M25 50 q7 -8 14 0 v4 h-14z" fill="#FFD447" ${st} stroke-width="3"/></svg>`,
+  moon: `<svg viewBox="0 0 64 64"><path d="M40 8 a24 24 0 1 0 16 36 a20 20 0 0 1 -16 -36z" fill="#FFD447" ${st}/><path d="M44 14 h8 l-8 8 h8 M50 30 h5 l-5 5 h5" fill="none" ${st} stroke-width="3"/></svg>`,
+  receipt: `<svg viewBox="0 0 64 64"><path d="M14 6 h36 v52 l-6 -4 l-6 4 l-6 -4 l-6 4 l-6 -4 l-6 4z" fill="#fff" ${st}/><path d="M21 18 h22 M21 27 h22 M21 36 h12" ${st} stroke-width="3.5"/><text x="40" y="47" font-family="Prompt" font-weight="800" font-size="16" fill="#E93636" text-anchor="middle">฿</text></svg>`,
+  stairs: `<svg viewBox="0 0 64 64"><path d="M6 56 h14 v-14 h14 v-14 h14 v-14 h10 v42z" fill="#FFD447" ${st}/><path d="M48 14 v-8 l8 4z" fill="#E93636" ${st} stroke-width="3"/></svg>`,
+  first: `<svg viewBox="0 0 64 64"><rect x="8" y="22" width="48" height="34" rx="8" fill="#fff" ${st}/><path d="M8 32 h48" ${st} stroke-width="3"/><path d="M32 4 v22 M24 18 l8 8 l8 -8" fill="none" ${st} stroke="#E93636" stroke-width="5"/><circle cx="32" cy="44" r="6" fill="#FFD447" ${st} stroke-width="3"/></svg>`,
+  bank: `<svg viewBox="0 0 64 64"><path d="M6 24 L32 8 L58 24z" fill="#E93636" ${st}/><path d="M14 28 v20 M26 28 v20 M38 28 v20 M50 28 v20" ${st} stroke-width="5"/><rect x="8" y="48" width="48" height="8" rx="3" fill="#FFD447" ${st}/></svg>`,
+  lock: `<svg viewBox="0 0 64 64"><path d="M20 28 v-8 a12 12 0 0 1 24 0 v8" fill="none" ${st} stroke-width="5"/><rect x="12" y="28" width="40" height="30" rx="9" fill="#FFD447" ${st}/><circle cx="32" cy="41" r="4" fill="${B}"/><path d="M32 44 v6" ${st}/></svg>`,
+  gift: `<svg viewBox="0 0 64 64"><rect x="8" y="24" width="48" height="12" rx="3" fill="#E93636" ${st}/><rect x="12" y="36" width="40" height="22" rx="3" fill="#fff" ${st}/><path d="M32 24 v34" ${st} stroke="#E93636" stroke-width="6"/><path d="M32 24 q-16 -14 -16 -4 q0 4 16 4 q16 0 16 -4 q0 -10 -16 4z" fill="#FFD447" ${st} stroke-width="3"/></svg>`,
+  chat: `<svg viewBox="0 0 64 64"><path d="M32 8 c15 0 26 9 26 21 c0 12 -11 21 -26 21 c-3 0 -5 0 -7 -1 l-12 7 l3 -10 c-6 -4 -10 -10 -10 -17 c0 -12 11 -21 26 -21z" fill="#fff" ${st}/><path d="M20 28 h24 M20 36 h14" ${st} stroke="#E93636"/></svg>`,
+  target: `<svg viewBox="0 0 64 64"><circle cx="30" cy="34" r="24" fill="#fff" ${st}/><circle cx="30" cy="34" r="15" fill="#E93636" ${st}/><circle cx="30" cy="34" r="6" fill="#FFD447" ${st} stroke-width="3"/><path d="M30 34 L54 10 M48 8 l6 2 l2 6" fill="none" ${st}/></svg>`,
+  bell: `<svg viewBox="0 0 64 64"><path d="M32 6 q16 0 18 18 l2 16 l6 8 h-52 l6 -8 l2 -16 q2 -18 18 -18z" fill="#FFD447" ${st}/><circle cx="32" cy="54" r="6" fill="#E93636" ${st} stroke-width="3"/></svg>`,
+};
+const card = (html, extra = '') => `<div class="card" style="padding:26px 34px;display:flex;align-items:center;gap:28px;${extra}">${html}</div>`;
+const ic = (k, bg) => `<div class="ic" style="background:${bg}">${IC[k]}</div>`;
+
+document.getElementById('bills').innerHTML = [
+  ['house', 'ค่าเช่าห้อง', '6,500', 'var(--tint-red)'], ['moto', 'ค่าผ่อนรถ', '4,200', 'var(--tint-blue)'],
+  ['bowl', 'ค่ากิน', '6,000', 'var(--tint-yellow)'], ['bus', 'ค่าเดินทาง', '1,800', 'var(--tint-red)'],
+  ['phone', 'มือถือ + เน็ต', '599', 'var(--tint-violet)'], ['bolt', 'ค่าน้ำไฟ', '900', 'var(--tint-yellow)'],
+].map(([k, n, a, bg]) => `<div class="card" style="padding:14px 22px;display:flex;align-items:center;gap:20px;border-radius:36px;box-shadow:0 9px 0 var(--brown)">
+  <div class="ic" style="width:92px;height:92px;border-radius:28px;background:${bg}">${IC[k]}</div>
+  <div><div style="font-size:32px;font-weight:500">${n}</div><div style="font-size:44px;font-weight:800;color:var(--red);line-height:1.1">${a}</div></div></div>`).join('');
+
+document.getElementById('l1pts').innerHTML = [
+  ['bank', 'var(--tint-red)', 'เก็บในบัญชี<b>ที่ถอนได้ทันที</b>', 'ไม่ต้องรอ ไม่ต้องขายอะไร'],
+  ['bolt2', 'var(--tint-green)', 'จ่ายเรื่องเล็ก<b>โดยไม่แตะเงินฉุกเฉิน</b>', 'และไม่ต้องรูดบัตรรอผ่อน'],
+  ['return', 'var(--tint-yellow)', 'ใช้ไปแล้ว<b>เติมคืนเดือนถัดไป</b>', 'ให้กันชนพร้อมเสมอ'],
+].map(([k, bg, h, s]) => card(`${ic(k, bg)}<div><div style="font-size:38px;line-height:1.3">${h}</div><div style="font-size:30px;color:var(--brown-2)">${s}</div></div>`, 'margin-bottom:16px;padding:10px 30px')).join('');
+
+document.getElementById('bars').innerHTML = [
+  ['พนักงานประจำ', '3–6 เดือน', 50, 'var(--yellow)'],
+  ['ฟรีแลนซ์ / รายได้ไม่แน่นอน', '6–12 เดือน', 100, 'var(--red)'],
+  ['มีคนที่ต้องดูแล', 'เผื่อมากขึ้น', 75, '#F59A4A'],
+].map(([n, v, w, c], i) => `<div style="margin-top:${i ? 26 : 0}px"><div style="display:flex;font-size:36px;font-weight:600"><span>${n}</span><span style="margin-left:auto;font-weight:800">${v}</span></div>
+  <div style="height:40px;border-radius:20px;background:var(--cream-2);border:4px solid var(--brown);margin-top:10px;overflow:hidden"><div style="width:${w}%;height:100%;background:${c};border-right:4px solid var(--brown)"></div></div></div>`).join('');
+
+document.getElementById('why').innerHTML = [
+  ['card', 'var(--tint-blue)', 'ไม่ต้องกู้ ไม่ต้องรูดบัตร', 'ดอกเบี้ยบัตรเครดิตสูงถึง 16% ต่อปี'],
+  ['clock', 'var(--tint-yellow)', 'มีเวลาเลือกงานที่ใช่', 'ไม่ต้องรีบคว้างานแรกที่เจอเพราะเงินหมด'],
+  ['moon', 'var(--tint-violet)', 'ใจนิ่ง นอนหลับสบาย', 'ตัดสินใจเรื่องสำคัญได้ ไม่ตื่นตระหนก'],
+].map(([k, bg, h, s]) => card(`${ic(k, bg)}<div><div style="font-size:44px;font-weight:700;line-height:1.25">${h}</div><div style="font-size:32px;color:var(--brown-2)">${s}</div></div>`, 'margin-bottom:40px;padding:34px 34px')).join('');
+
+const steps = (arr, start) => arr.map(([k, bg, h, s], i) => card(`<div class="num">${start + i}</div><div style="flex:1"><div style="font-size:44px;font-weight:700;line-height:1.25">${h}</div><div style="font-size:31px;color:var(--brown-2);line-height:1.4">${s}</div></div>${ic(k, bg)}`, 'margin-bottom:28px')).join('');
+document.getElementById('how1').innerHTML = steps([
+  ['receipt', 'var(--tint-yellow)', 'รู้รายจ่ายจริงก่อน', 'จดทุกรายการสัก 1 เดือน จะรู้ว่า “1 เดือน” ของเราคือเท่าไหร่'],
+  ['stairs', 'var(--tint-red)', 'ตั้งเป้าเป็นขั้นบันได', 'เริ่มจาก 1 เดือน → 3 เดือน → 6 เดือน ไม่ต้องเต็มในทีเดียว'],
+  ['first', 'var(--tint-green)', 'ออมก่อน แล้วค่อยใช้', 'เงินเดือนออกปุ๊บ โอนเข้าบัญชีสำรอง 10–20% ทันที'],
+], 1);
+document.getElementById('how2').innerHTML = steps([
+  ['bank', 'var(--tint-red)', 'แยกบัญชีให้ชัด', 'ออมทรัพย์ดอกเบี้ยสูง ถอนได้ทันที ไม่เอาไปลงทุนที่เสี่ยง'],
+  ['lock', 'var(--tint-yellow)', 'ตั้งกฎการใช้', 'ใช้เฉพาะเรื่องจำเป็นและไม่คาดคิด ใช้ไปเท่าไหร่ เติมคืนเท่านั้น'],
+  ['gift', 'var(--tint-violet)', 'เงินก้อนแบ่งเข้าก่อน', 'โบนัส เงินคืนภาษี รายได้พิเศษ กันส่วนหนึ่งเข้ากองสำรอง'],
+], 4);
+document.getElementById('feat').innerHTML = [
+  ['chat', 'var(--tint-yellow)', 'จดด้วยภาษาพูด', 'พิมพ์ “กินข้าว 65” ก็บันทึกให้ รู้รายจ่ายจริงไม่ต้องเดา'],
+  ['wallet', 'var(--tint-red)', 'ยอดใช้ได้จริง', 'หักบิลที่ยังไม่จ่ายและเงินที่กันไว้ออมให้แล้ว'],
+  ['bell', 'var(--tint-blue)', 'เตือนงบ 50 / 80 / 100%', 'ไม่เผลอใช้เกินจนต้องดึงเงินสำรองออกมา'],
+].map(([k, bg, h, s]) => card(`${ic(k, bg)}<div><div style="font-size:40px;font-weight:700;line-height:1.25">${h}</div><div style="font-size:30px;color:var(--brown-2)">${s}</div></div>`, 'margin-bottom:16px;padding:10px 30px')).join('');
+document.querySelectorAll('[data-ic]').forEach(el => el.innerHTML = IC[el.dataset.ic]);
+</script>
+</body>
+</html>
